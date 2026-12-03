@@ -1,68 +1,23 @@
-
 import { Link } from "react-router-dom"
 import ProductCar from "../Comps/ProductCarHomePage"
+import ImageCarusel from "../Comps/ImageCarusel"
 import type { Image, product } from "../types"
 import { motion } from "motion/react"
-import ImageCarusel from "../Comps/ImageCarusel"
+
+const reveal = {hidden: {opacity: 0, y: 26}, visible: {opacity: 1, y: 0}}
 
 export default function Main({Products, images, addToCart, headerImage}: {Products: product[] | undefined, images: Image[] | undefined, addToCart:any, headerImage: string}){
+    const heroImage = Products?.[0]?.image_url || headerImage
     return(
-        <div className="scrollbar-none">
-            <div id="Header" className="w-full overflow-x-hidden scrollbar-none">
-                <div className={`w-full px-8 md:px-32 py-36 h-[80vh] relative overflow-hidden`}>
-                    <div className="relative z-10 bg-brand-primary md:w-[30%] md:min-w-100 p-6 md:p-12 rounded-2xl gap-8 shadow-xl shadow-brand-dark/50">
-                        <h1 className="text-6xl font-semibold font-heading text-brand-light text-shadow-2xs text-shadow-brand-light">Hos Lisa</h1>
-                        <p className="text-brand-light">- Av Lisa Eriksmoen</p>
-                        <div className="flex flex-row gap-4 mt-4">
-                            <motion.a href="/Products" className="btn-primary text-center" whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>Våre Produkter</motion.a>
-                            <motion.a href="#About" className="btn-secondary text-center" whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>Om oss</motion.a>
-                        </div>
-                    </div>
-                    <img src={headerImage} alt="" className="absolute inset-0 w-full h-full object-cover z-0"/>
-                </div>
-            </div>
-            <section id="ImageCarusell">
-                <ImageCarusel images={images}/>
+        <main className="overflow-hidden bg-[#f8f7f2] text-[#242620]">
+            <section id="Header" className="mx-auto grid max-w-[1440px] grid-cols-1 border-b border-[#d8d6cc] xl:min-h-[min(760px,calc(100svh_-_76px))] xl:grid-cols-[1.08fr_0.92fr]">
+                <div className="relative min-h-[30svh] max-h-[360px] bg-[#e7e3d9] xl:min-h-[620px] xl:max-h-none">{heroImage && <img src={heroImage} alt="Håndlaget veske fra Hos Lisa" className="absolute inset-0 h-full w-full object-cover object-[50%_58%]"/>}<div className="absolute bottom-0 left-0 flex items-center gap-3 bg-[#f8f7f2] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#62665d]"><span className="h-2 w-2 bg-[#9a654e]"/>Trondheim · Norge</div></div>
+                <motion.div initial={{opacity: 0, x: 24}} animate={{opacity: 1, x: 0}} transition={{duration: 0.55, ease: "easeOut"}} className="flex flex-col justify-center px-6 py-8 sm:px-12 sm:py-12 md:px-10 md:py-12 lg:px-16 xl:px-20"><p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#74786b] sm:text-xs">Håndlaget i Trondheim</p><h1 className="max-w-xl font-heading text-4xl leading-[1.02] tracking-[-0.035em] text-[#344034] sm:text-6xl lg:text-[5rem]">Vesker med nytt liv.</h1><p className="mt-5 max-w-md text-sm leading-7 text-[#5d6058] sm:mt-6">Utvalgte tekstiler får en ny hverdag som håndlagde clutcher. Hver veske sys én om gangen hos Lisa.</p><div className="mt-6 flex flex-wrap items-center gap-5 sm:mt-8"><Link to="/Products" className="inline-flex min-h-12 items-center gap-6 bg-[#4e5b49] px-5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#344034]">Se alle vesker <span aria-hidden="true">↗</span></Link><a href="#About" className="border-b border-[#939687] pb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#4c5045] hover:border-[#4e5b49]">Historien bak</a></div></motion.div>
             </section>
-            <section id="Collection" className="my-10">
-                <h2 className="text-5xl font-heading text-center font-semibold text-brand-secondary">Produkter</h2>
-                <ProductCar products={Products} addToCart={addToCart} />
-            </section>
-            <section id="About" className="h-auto p-8 bg-brand-primary flex flex-col-reverse md:flex-row items-center justify-center ">
-                <div className="md:w-152 bg-brand-light p-8 rounded-b-2xl md:rounded-l-2xl ">
-                    <h1 className="font-semibold font-heading md:text-4xl text-4xl mb-px text-brand-secondary">Hos Lisa</h1>
-                    <p className="font-body text-brand-dark mt-2">Hos Lisa er en liten veske­bedrift fra Trondheim, med fokus på stil, detaljer og personlighet. Alle veskene håndlages med kjærlighet og omtanke, og hver veske har sitt eget unike uttrykk. Målet er å skape en merkevare hvor du kan finne en veske som føles helt spesiell – og kanskje blir din nye favoritt. Navnet Hos Lisa er inspirert av min mors merke, Hos Trude. Det er en hyllest til hennes kreativitet og en videreføring av gleden ved å skape noe personlig, unikt og håndlaget</p>
-                    <div className="flex flex-row gap-4 items-center font-body mt-4">
-                        <motion.a href="/Products" whileHover={{y: -3, scale: 1.05}} whileTap={{y: 1.5, scale: 0.98}} transition={{type: "spring", stiffness: 400, damping: 16}} className="btn-primary text-center p-1 bg-brand-primary text-brand-light border-brand-primary ">Produkter</motion.a>
-                        <motion.div whileHover={{y: -3, scale: 1.05}} whileTap={{y: 1.5, scale: 0.98}} transition={{type: "spring", stiffness: 400, damping: 16}} className=" h-8 w-8 text-brand-primary rounded-sm">
-                            <Link to="https://www.instagram.com/hos.liisa/">
-                                <svg fill="currentColor" id="Camada_1" data-name="Camada 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 597.56 597.5">
-                                    <path d="M457.5,110c-20,0-35,15-35,35s15,35,35,35,35-15,35-35c0-20-15-35-35-35Z"/>
-                                    <path d="M300,155c-82.5,0-147.5,67.5-147.5,147.5s67.5,147.5,147.5,147.5,147.5-67.5,147.5-147.5-65-147.5-147.5-147.5ZM300,397.5c-52.5,0-95-42.5-95-95s42.5-95,95-95,95,42.5,95,95-42.5,95-95,95Z"/>
-                                    <path d="M420,0h-237.5C80,0,0,80,0,180v237.5c0,100,80,180,180,180h237.5c100,0,180-80,180-180v-237.5C600,80,520,0,420,0ZM542.5,420c0,67.5-55,125-125,125h-237.5c-67.5,0-125-55-125-125v-237.5c0-67.5,55-125,125-125h237.5c67.5,0,125,55,125,125v237.5Z"/>
-                                </svg>
-                            </Link>       
-                        </motion.div>
-                    </div>
-                </div>
-                <div>
-                   <img className="md:w-96 aspect-3/4 object-cover object-bottom-left rounded-t-2xl md:rounded-2xl" src={`${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/Veske_Bilder/IMG_2274.JPG`} alt="" />
-                </div>
-            </section>
-            <section className="h-auto mt-8 bg-brand-light flex flex-col-reverse md:flex-row items-center justify-center">
-                <div className="relative w-[90%] lg:min-w-200 lg:w-[60%] bg-[url('/VeskeMedNavn.jpg')] p-6 bg-cover bg-[center_60%] h-110 rounded-2xl">
-                    <div className="relative bg-brand-light md:w-[40%] h-auto rounded-2xl p-4">
-                        <h2 className="text-3xl font-heading font-bold text-brand-secondary">Få med ingravert navn</h2>
-                        <p>
-                            Ønsker du å sette ditt eget preg på vesken? Nå kan du få brodert navnet ditt på innsiden! ♡
-
-                            En liten, eksklusiv detalj som gjør vesken ekstra spesiell – og som gjør den til din helt egen. Perfekt også som en personlig gave!
-                        </p>
-                        <p className="mt-2 underline">Legg til personlig brodering for kun 49 kr! ♡</p>
-                    </div>
-                    <motion.a href="/Products" className="btn-primary text-center bg-brand-primary border-brand-primary absolute bottom-6 right-6 text-brand-light shadow-2xl shadow-brand-dark/60" whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>Kjøp nå</motion.a>
-                </div>
-            </section>
-        </div>
+            <section id="Collection" className="mx-auto max-w-7xl px-5 py-16 md:px-12 md:py-24 lg:px-20"><motion.div initial="hidden" whileInView="visible" viewport={{once: true, amount: 0.6}} variants={reveal} transition={{duration: 0.5}} className="mb-5 grid items-end gap-4 border-b border-[#d8d6cc] pb-6 sm:grid-cols-[1fr_auto]"><div><p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#9a654e]">02 / Utvalgt</p><h2 className="font-heading text-4xl tracking-[-0.03em] text-[#344034] md:text-5xl">Fra sybordet</h2></div><Link to="/Products" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4e5b49] hover:text-[#242620]">Se alle {Products?.length ?? 0} vesker <span aria-hidden="true">↗</span></Link></motion.div><ProductCar products={Products} addToCart={addToCart}/></section>
+            <div className="mb-14 md:mb-20"><ImageCarusel images={images}/></div>
+            <section id="About" className="mx-auto grid max-w-7xl grid-cols-1 items-start pb-16 md:grid-cols-[0.92fr_1.08fr] md:px-12 md:py-16 md:pb-16 lg:px-20"><div className="relative z-10 order-2 mx-3 -mt-5 flex w-auto flex-col justify-center rounded-[4px] bg-[#344034] px-6 py-7 text-[#f8f7f2] sm:px-12 sm:py-10 md:order-1 md:mx-0 md:mt-0 md:w-full md:self-center md:rounded-none md:px-10 lg:px-12"><p className="mb-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#d1a186]">Bak hver veske</p><h2 className="font-heading text-4xl leading-tight tracking-[-0.025em] sm:text-5xl">Hei, jeg er Lisa.</h2><p className="mt-5 max-w-lg text-sm leading-7 text-white/75">Jeg driver en liten veske­bedrift fra Trondheim, med fokus på stil, detaljer og personlighet. Hver veske får sitt eget uttrykk og blir laget med omtanke. Navnet Hos Lisa er inspirert av mamma sitt merke, Hos Trude — en hyllest til kreativiteten hennes og gleden ved å lage noe personlig.</p><div className="mt-7 flex flex-wrap items-center gap-6"><Link to="/Products" className="inline-flex min-h-11 items-center gap-6 border border-white/50 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-white hover:text-[#344034]">Se arbeidene <span aria-hidden="true">→</span></Link><a href="https://www.instagram.com/hos.liisa/" className="text-xs font-semibold uppercase tracking-[0.1em] text-[#e0c5b4] underline underline-offset-4">@hos.liisa</a></div></div><div className="relative order-1 aspect-square w-full self-start overflow-hidden rounded-[4px] bg-[#ded9ce] md:order-2 md:aspect-[3/4] md:rounded-none"><img className="absolute inset-0 h-full w-full object-cover object-center" src={`${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/Veske_Bilder/IMG_2274.JPG`} alt="Håndlaget veske med fargerikt stoff"/></div></section>
+            <motion.section initial={{opacity: 0, y: 24}} whileInView={{opacity: 1, y: 0}} viewport={{once: true, amount: 0.25}} transition={{duration: 0.55}} className="mx-auto mb-14 grid max-w-7xl overflow-hidden border-y border-[#d8d6cc] bg-[#ebe6dc] md:mb-20 md:grid-cols-[1fr_1fr]"><div className="relative order-1 aspect-[4/3] min-h-[280px] overflow-hidden bg-[#ded9ce] md:aspect-auto md:min-h-[380px]"><img src="/VeskeMedNavn.jpg" alt="Brodert navn på innsiden av en håndlaget veske" className="absolute inset-0 h-full w-full object-cover object-[50%_68%]"/></div><div className="order-2 flex flex-col justify-center px-7 py-10 sm:px-12 sm:py-12 md:px-14"><p className="mb-5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a654e]">Personlig brodering</p><h2 className="max-w-lg font-heading text-4xl leading-tight text-[#344034] sm:text-5xl">Navnet ditt, sydd inn.</h2><p className="mt-4 max-w-md text-sm leading-7 text-[#5d6058]">Legg til navnet ditt på innsiden av vesken. Brodering koster 49 kr.</p><Link to="/Products" className="mt-7 inline-flex min-h-11 w-fit items-center gap-7 bg-[#4e5b49] px-5 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#344034]">Velg en veske <span aria-hidden="true">↗</span></Link></div></motion.section>
+        </main>
     )
 }

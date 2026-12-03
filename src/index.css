@@ -1,39 +1,77 @@
 @import "tailwindcss";
 
-
 @theme {
-  --color-brand-primary: #D1C3B8;
-  --color-brand-dark: #010102;
-  --color-brand-light: #f7f7f7;
-  --color-brand-secondary: #4E5B49 ;
-  --color-brand-primary-2: #AB9F96;
-  
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Montserrat', sans-serif;
+  --color-brand-primary: #e9e4da;
+  --color-brand-dark: #282a25;
+  --color-brand-light: #fbfaf7;
+  --color-brand-secondary: #4e5b49;
+  --color-brand-primary-2: #c9c0b2;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Montserrat", Arial, sans-serif;
+  --font-mono: "Montserrat", Arial, sans-serif;
 }
-@utility btn{
-  font: var(--font-body);
-  padding: calc(0.25rem * 3);
-  border-radius: calc(0.25rem * 2);
-  border-width: calc(0.25rem * 0.5);
-  width: calc(0.25rem * 50);
+
+*, *::before, *::after {
+  border-radius: 4px !important;
+}
+
+@utility btn {
+  font-family: var(--font-body);
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  border-width: 1px;
+  min-height: 2.75rem;
   cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
-@utility btn-primary{
+
+@utility btn-primary {
   @apply btn;
-  background: var(--color-brand-light);
+  background: var(--color-brand-secondary);
+  color: white;
+  border-color: var(--color-brand-secondary);
+}
+
+@utility btn-secondary {
+  @apply btn;
+  background: transparent;
+  border-color: var(--color-brand-secondary);
   color: var(--color-brand-secondary);
-  border-color: var(--color-brand-light);
-}
-@utility btn-secondary{
-@apply btn;
-border-color: var(--color-brand-light);
-color: var(--color-brand-light);
-
 }
 
-html{
+html {
   scroll-behavior: smooth;
   background-color: var(--color-brand-light);
+  scroll-padding-top: 6rem;
 }
 
+body {
+  margin: 0;
+  background: var(--color-brand-light);
+  color: var(--color-brand-dark);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid #4e5b49;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #fff;
+  background: #4e5b49;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -16,6 +16,7 @@ export default function Main({products, pages, setProducts}:{products: product[]
     const [alert, setAlert] = useState<string | undefined>(undefined)
 
     const [page, setPage] = useState<DBPage>("Orders")
+    const [sidebarExpanded, setSidebarExpanded] = useState<boolean>(false)
 
 
     useEffect(()=>{
@@ -136,27 +137,26 @@ export default function Main({products, pages, setProducts}:{products: product[]
                 animate={{ opacity: 1, y: 0, x: "-50%" }}
                 exit={{ opacity: 0, y: -50, x: "-50%" }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="fixed top-6 left-1/2 z-50 p-6 rounded-2xl bg-brand-secondary text-lg text-brand-light font-heading shadow-lg"
+                className="fixed left-1/2 top-5 z-50 -translate-x-1/2 rounded-2xl border border-[#d9e0d3] bg-white px-5 py-4 font-body text-sm text-[#344034] shadow-xl"
                 >
                 {alert}
                 </motion.p>
             )}
         </AnimatePresence>
-        <div className="h-screen overflow-hidden font-body flex flex-row">
-            <div className="w-[26%] min-w-70 bg-brand-secondary flex flex-col items-center gap-10 h-full">
-                <div className="text-center">
-                    <h1 className="text-4xl font-heading font-semibold text-white mt-10">HosLisa - DB</h1>
-                    <p className="text-brand-primary">Laget av <a href="https://ves3.no/" className="font-semibold hover:underline">Ves3</a></p>
+        <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-[#f5f4ef] font-body lg:flex-row">
+            <aside className={`z-20 flex w-full shrink-0 flex-col bg-[#344034] text-white transition-[width] duration-200 lg:h-full ${sidebarExpanded ? "lg:w-64" : "lg:w-[76px]"}`}>
+                <div className={`flex items-center justify-between gap-3 px-4 py-3 lg:flex-col lg:py-5 ${sidebarExpanded ? "lg:items-stretch lg:px-5" : "lg:items-center lg:px-2"}`}>
+                    <div className={`flex min-w-0 items-center gap-3 ${sidebarExpanded ? "lg:flex-col lg:items-stretch" : "lg:justify-center"}`}>
+                        <span className={`grid h-10 w-10 shrink-0 place-items-center bg-white/10 font-heading text-sm text-white ${sidebarExpanded ? "hidden" : "hidden lg:grid"}`}>HL</span>
+                        <div className={sidebarExpanded ? "block" : "block lg:hidden"}><h1 className="font-heading text-2xl font-medium text-white lg:text-3xl">Hos Lisa</h1><p className="mt-1 text-xs text-[#d6d8cf]">Butikkadministrasjon · <a href="https://ves3.no/" className="font-semibold hover:underline">Ves3</a></p></div>
+                    </div>
+                    <button type="button" aria-label={sidebarExpanded ? "Skjul hovedmeny" : "Utvid hovedmeny"} aria-expanded={sidebarExpanded} onClick={()=>setSidebarExpanded(!sidebarExpanded)} className={`min-h-10 shrink-0 border border-white/20 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/10 ${sidebarExpanded ? "" : "lg:w-10 lg:px-0"}`}>{sidebarExpanded ? <><span className="lg:hidden">Meny −</span><span className="hidden lg:inline">Skjul meny ←</span></> : <><span className="lg:hidden">Meny +</span><span className="hidden lg:inline">☰</span></>}</button>
                 </div>
-                <div className="flex flex-col items-center justify-center gap-10">
-                <motion.button onClick={()=>setPage("Orders")} className="btn-primary " whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>Bestillinger</motion.button>
-                <motion.button onClick={()=>setPage("Products")} className="btn-primary " whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>Produkter</motion.button>
-                <motion.button onClick={()=>setPage("Images")} className="btn-primary " whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>Bilder</motion.button>
-                <motion.button onClick={()=>setPage("Sites")} className="btn-primary " whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>Sider</motion.button>
-                </div>
-                
-            </div>
-            <div className="w-full">
+                <nav aria-label="Dashboard" className={`${sidebarExpanded ? "grid grid-cols-2 px-3 pb-3" : "hidden"} gap-2 lg:flex lg:flex-col lg:px-3 lg:pb-4 ${sidebarExpanded ? "lg:items-stretch" : "lg:items-center"}`}>
+                    {[{id: "Orders" as const, label: "Bestillinger", short: "BE"}, {id: "Products" as const, label: "Produkter", short: "PR"}, {id: "Images" as const, label: "Bilder", short: "BI"}, {id: "Sites" as const, label: "Sider", short: "SI"}].map(item=><motion.button key={item.id} type="button" aria-label={item.label} title={item.label} aria-pressed={page === item.id} onClick={()=>setPage(item.id)} className={`min-h-11 transition-colors ${sidebarExpanded ? "px-3 text-left text-sm" : "hidden lg:grid lg:h-11 lg:w-11 lg:place-items-center lg:text-xs lg:font-semibold"} ${page === item.id ? "bg-[#fbfaf7] font-semibold text-[#344034]" : "text-white/80 hover:bg-white/10 hover:text-white"}`} whileTap={{scale: 0.98}}>{sidebarExpanded ? item.label : item.short}</motion.button>)}
+                </nav>
+            </aside>
+            <div className="min-h-0 min-w-0 w-full flex-1 overflow-auto">
                 {
                     page == "Products" ? <Products setProducts={setProducts} showAlert={showAlert} products={products} /> : page == "Orders" ? <Orders saveOrderTracking={saveOrderTracking} sendOrderStatus={sendOrderStatus} sendOrderTracking={sendOrderTracking} orders={orders}/> : page == "Images" ? <Images showAlert={showAlert} images={images} setImages={setImages}/>  : <Pages showAlert={showAlert} previewPages={previewPages} setPreviewPages={setPreviewPages}/>
                 }

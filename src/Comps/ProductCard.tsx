@@ -1,21 +1,14 @@
 import type { product } from "../types";
-
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 
 export default function Main({product, index, addToCart} : {product: product, index:number, addToCart: any}){
+    const inStock = Number(product.stock) > 0
     return(
-        <motion.div key={index} className="h-auto w-86 md:w-100 bg-brand-primary p-4 md:p-8 rounded-lg shadow-lg shadow-brand-dark/30">
-            <div className="overflow-hidden aspect-12/13 w-full">
-                <motion.img loading="lazy" whileHover={{scale: 1.125}} transition={{type: "spring", stiffness: 200, damping: 20}} src={product.image_url ?? ""} className="w-full rounded-lg aspect-12/13 object-bottom object-cover"/>
-            </div>
-            <div className="font-body text-brand-secondary">
-                <h1 className="font-heading text-2xl mt-2">{product.name}</h1>
-                <p className="mt-px text-brand-secondary/50">{product.price}kr</p>
-                <div className="flex flex-row justify-between mt-2 gap-2">
-                    <motion.a href={"/Product?id=" + product.id} whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }} className="btn-primary w-40 text-center md:leading-normal leading-12">Se mer</motion.a>
-                    <motion.button onClick={()=> addToCart(product, 1, false, "")} className={`btn-secondary w-40 ${Number(product?.stock) > 0 ? "text-brand-light" : "text-brand-dark" } ${Number(product?.stock) > 0 ? "bg-brand-primary" : "bg-gray-300" }`}  whileHover={Number(product?.stock) > 0 ? {scale: 1.05}: {}} whileTap={Number(product?.stock) > 0 ?{scale: 0.97 }: {}} transition={Number(product?.stock) > 0 ? { type: "spring", stiffness: 400, damping: 17 }: {}}>Legg i handlekurv</motion.button>                             
-                </div>
-                </div>
-        </motion.div>
+        <motion.article initial={{opacity: 0, y: 22}} whileInView={{opacity: 1, y: 0}} viewport={{once: true, amount: 0.15}} transition={{duration: 0.42, delay: Math.min(index % 3 * 0.07, 0.14)}} className="group min-w-0 border-b border-[#d8d6cc] bg-[#f8f7f2] pb-4">
+            <Link to={`/Product?id=${product.id}`} aria-label={`Se ${product.name}`} className="relative block aspect-[4/4.65] overflow-hidden bg-[#e8e4dc]"><motion.img loading="lazy" whileHover={{scale: 1.025}} transition={{duration: 0.45, ease: "easeOut"}} src={product.image_url ?? ""} alt={product.name} className="h-full w-full object-cover"/>{!inStock && <span className="absolute left-3 top-3 bg-[#f8f7f2] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#62665d]">Utsolgt</span>}</Link>
+            <div className="flex items-start justify-between gap-3 pt-4"><div><p className="mb-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#8d7668]">Håndlaget hos Lisa</p><Link to={`/Product?id=${product.id}`} className="font-heading text-xl leading-tight text-[#344034] decoration-[#a7aa9b] underline-offset-4 hover:underline sm:text-2xl">{product.name}</Link></div><p className="pt-1 text-sm tabular-nums text-[#344034]">{product.price} <span className="text-[#73766b]">kr</span></p></div>
+            <div className="mt-4 flex min-w-0 items-center gap-2"><Link to={`/Product?id=${product.id}`} className="inline-flex min-h-10 min-w-0 flex-1 items-center gap-1 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.09em] text-[#666a60] hover:text-[#344034]">Produktdetaljer <span aria-hidden="true">↗</span></Link><motion.button type="button" disabled={!inStock} onClick={()=>addToCart(product, 1, false, "")} whileTap={inStock ? {scale: 0.98} : {}} className={`min-h-10 shrink-0 whitespace-nowrap px-3 text-[10px] font-semibold uppercase tracking-[0.05em] transition-colors ${inStock ? "bg-[#4e5b49] text-white hover:bg-[#344034]" : "cursor-not-allowed bg-[#e7e5de] text-[#85877f]"}`}>{inStock ? <>Legg i kurv <span aria-hidden="true">+</span></> : "Utsolgt"}</motion.button></div>
+        </motion.article>
     )
 }

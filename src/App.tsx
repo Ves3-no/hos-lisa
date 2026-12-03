@@ -25,10 +25,13 @@ function App() {
   const [Pages, setPages] = useState<Page[]>([])
   const [cartIsOpen, setCartIsOpen] = useState<boolean>(false)
   const [images, setImages] = useState<Image[]>([])
-  const [dontShowNav, setDontShowNav] = useState<boolean>(false)
   const [headerImage, setHeaderImage] = useState<string>("")
-  const [dontShowFooter, setDontShowFooter] = useState<boolean>(false)
   const location = useLocation();
+  useEffect(() => {
+    if (location.hash) return;
+    window.requestAnimationFrame(() => window.scrollTo(0, 0));
+  }, [location.pathname, location.search, location.key, location.hash]);
+  const hideStoreNavigation = ["/dashboard", "/auth"].includes(location.pathname.toLowerCase())
   const [cartError, setCartError] = useState<string | null>(null)
 
   useEffect(()=> {
@@ -85,17 +88,6 @@ function App() {
       setCart(cart)
     }
 
-    if(location.pathname.toLocaleLowerCase() == "/dashboard" || location.pathname == "/auth"){
-      setDontShowFooter(true)
-    } else{
-      setDontShowFooter(false)
-    }
-    if(location.pathname.toLocaleLowerCase() == "/dashboard" || location.pathname == "/auth"){
-      setDontShowNav(true)
-    } else{
-      setDontShowNav(false)
-    }
-
     getImages()
     GetCart()
     getPages()
@@ -149,8 +141,8 @@ function App() {
     localStorage.setItem("Cart", JSON.stringify(newCart));
   }
   return (
-   <div className='bg-brand-light w-full overflow-x-hidden scrollbar-none'>
-    {dontShowNav == false ? <NavComp setCartIsOpen={setCartIsOpen} cartIsOpen={cartIsOpen} />: <></>}
+   <div className='bg-brand-light w-full overflow-x-clip scrollbar-none'>
+    {!hideStoreNavigation && <div className="sticky top-0 z-50"><div className="relative"><NavComp setCartIsOpen={setCartIsOpen} cartIsOpen={cartIsOpen} /><CartComp cartIsOpen={cartIsOpen} setCartIsOpen={setCartIsOpen} Cart={Cart} cartError={cartError} removeFromCart={removeFromCart} setCartError={setCartError}/></div></div>}
     <Routes>
         <Route path='/' element={<Home Products={Products} headerImage={headerImage} addToCart={addToCart} images={images}/>}/>
         <Route path='/Product' element={<ProductPage Products={Products} addToCart={addToCart}/>} />
@@ -163,8 +155,7 @@ function App() {
         <Route path='/Salgsvilkar' element={<Salgsvilkar page={Pages.find((page) => page.id == "df3066e6-9d6f-4858-9265-42a62b918b2d")}/>}></Route>
         <Route path='/AngrerettOgAngreskjema' element={<AngrerettOgAngreskjema page={Pages.find((page) => page.id == "23ab45a7-3d14-4bcc-af73-2bef822b49d8")}/>}></Route>
     </Routes>
-    <CartComp cartIsOpen={cartIsOpen} Cart={Cart} cartError={cartError} removeFromCart={removeFromCart} setCartError={setCartError}/>
-    {dontShowFooter == false ? <FooterComp /> : <></>}
+    {!hideStoreNavigation && <FooterComp />}
    </div>
   )
 }

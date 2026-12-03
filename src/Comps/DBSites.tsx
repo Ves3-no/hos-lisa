@@ -1,17 +1,23 @@
 import type { Page } from "../types";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import PageInPrev from "./DBPageInEdit"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
 
 export default function Main({previewPages, setPreviewPages, showAlert}: {previewPages: Page[], setPreviewPages: any, showAlert: any}){
-    if(previewPages.length <= 0){
-        return
-    }
-
-    const [currentPageInEdit, setCurrentPageInEdit] = useState<Page>(previewPages[0])
-    const [currentPageInEditOriginal, setCurrentPageInEditOriginal] = useState<Page>(previewPages[0])
+    const emptyPage: Page = {id: "", Header: "", Section_1: undefined, Section_2: undefined, Section_3: undefined, Link: undefined, Link_Name: undefined}
+    const [currentPageInEdit, setCurrentPageInEdit] = useState<Page>(previewPages[0] ?? emptyPage)
+    const [currentPageInEditOriginal, setCurrentPageInEditOriginal] = useState<Page>(previewPages[0] ?? emptyPage)
     const [showSavingPopUp, setShowSavingPopUp] = useState<boolean>(false)
+
+    useEffect(()=>{
+        if(currentPageInEdit.id === "" && previewPages[0]){
+            setCurrentPageInEdit(previewPages[0])
+            setCurrentPageInEditOriginal(previewPages[0])
+        }
+    }, [previewPages, currentPageInEdit.id])
+
+    if(previewPages.length <= 0) return <div className="p-6 text-sm text-[#74786b]">Henter sidene …</div>
 
     function changePageInEdit(page: Page){
         if(currentPageInEdit == currentPageInEditOriginal){
@@ -68,22 +74,16 @@ export default function Main({previewPages, setPreviewPages, showAlert}: {previe
                 </motion.div>
             )}
         </AnimatePresence>
-        <div className="flex flex-row overflow-hidden">
-            <div className="w-[34%] min-w-85 max-w-100 p-4 flex flex-col gap-4 border-r-2 h-screen border-brand-secondary">
-                <h1 className="text-4xl font-heading text-start font-semibold tracking-wide text-brand-secondary">Sider</h1>
-                {previewPages.map((page, index)=>(
-                    <motion.div key={index} whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }} className="flex flex-row gap-2 items-center p-3 bg-brand-primary rounded-xl px-6 w-full cursor-pointer" onClick={()=>{changePageInEdit(page)}}>
-                        <h2>{page.Header}</h2>
-                    </motion.div>
-                ))}
-                <span className="w-[90%] h-0.5 bg-brand-secondary mx-auto rounded-4xl"></span>
-                <motion.div whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }} className="flex flex-row gap-2 items-center p-3 bg-brand-secondary rounded-xl px-6 w-full cursor-pointer" onClick={()=>Save()}>
-                        <h2 className="text-lg font-semibold text-brand-light font-heading text-center w-full">Lagre</h2>
-                </motion.div>
-            </div>
-            <div className="w-full flex items-center flex-col p-4 gap-4 "> 
-                <h2 className="text-4xl font-heading text-start font-semibold tracking-wide text-brand-secondary">Redigering</h2>
-                <div className="rounded-2xl p-4 h-full overflow-hidden w-full">
+        <div className="flex min-h-full flex-col">
+            <header className="sticky top-0 z-10 border-b border-[#dedbd2] bg-[#f8f7f2] px-4 py-4 sm:px-6">
+                <div className="flex items-center justify-between gap-4"><div><p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9a654e]">Innhold</p><h1 className="font-heading text-2xl font-medium text-[#344034] sm:text-3xl">Nettsider</h1></div><motion.button type="button" whileTap={{scale: 0.98}} className="min-h-11 shrink-0 bg-[#4e5b49] px-4 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#344034] sm:px-5" onClick={()=>Save()}>Lagre endringer</motion.button></div>
+                <nav aria-label="Velg side å redigere" className="mt-4 flex gap-2 overflow-x-auto border-b border-[#dedbd2]">
+                    {previewPages.map((page, index)=><motion.button type="button" key={page.id || index} aria-pressed={currentPageInEdit.id === page.id} whileTap={{scale: 0.99}} transition={{duration: 0.16}} className={`min-h-11 shrink-0 border-b-2 px-3 text-sm transition-colors sm:px-4 ${currentPageInEdit.id === page.id ? "border-[#4e5b49] font-semibold text-[#344034]" : "border-transparent text-[#72766c] hover:border-[#bfc3b7] hover:text-[#344034]"}`} onClick={()=>changePageInEdit(page)}>{page.Header}</motion.button>)}
+                </nav>
+            </header>
+            <div className="flex w-full min-w-0 flex-col gap-4 p-4 sm:p-6">
+                <h2 className="font-heading text-3xl font-medium text-[#344034]">Rediger side</h2>
+                <div className="min-w-0 overflow-hidden border border-[#e1dfd7] bg-white p-3 sm:p-5">
                     <PageInPrev page={currentPageInEdit} setPage={setCurrentPageInEdit}/>
                 </div>
             </div>

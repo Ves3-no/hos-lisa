@@ -21,8 +21,8 @@ export default function Main({products, showAlert, setProducts}: {products: prod
     const [showSavingPopUp, setShowSavingPopUp] = useState<boolean>(false)
     const [showDeleatePopUp, setShowDeleatePopUp] = useState<[boolean, product]>([false, newEmptyProduct])
 
-    const [currentProductInEdit, setCurrentProductInEdit] = useState<product>(products[0])
-    const [currentProductInEditOriginal, setCurrentProductInEditOriginal] = useState<product>(products[0])
+    const [currentProductInEdit, setCurrentProductInEdit] = useState<product>(products[0] ?? newEmptyProduct)
+    const [currentProductInEditOriginal, setCurrentProductInEditOriginal] = useState<product>(products[0] ?? newEmptyProduct)
 
     async function Save() {
         if(currentProductInEdit.id == newEmptyProduct.id){
@@ -184,28 +184,26 @@ export default function Main({products, showAlert, setProducts}: {products: prod
                 </motion.div>
             )}
         </AnimatePresence>
-        <div className="flex flex-row overflow-hidden">
-            <div className="w-[34%] min-w-85 max-w-100 p-4 flex flex-col gap-4 border-r-2 h-screen border-brand-secondary overflow-y-scroll">
-                <h1 className="text-4xl font-heading text-start font-semibold tracking-wide text-brand-secondary">Produkter</h1>
-                {products.map((product, index)=>(
-                    <motion.div key={index} whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }} className="flex flex-row gap-2 items-center p-3 bg-brand-primary rounded-xl px-6 w-full cursor-pointer" onClick={()=>{changeProductInEdit(product)}}>
-                        <img alt={""} src={product.image_url ?? "" } className="w-12 object-cover object-[center_60%] aspect-square rounded-md" />
-                        <h3 className="text-lg font-semibold text-brand-secondary font-heading">{product.name}</h3>
-                        <p className="font-body text-brand-secondary/60">{product.price}kr</p>
-                        <motion.button onClick={()=>setShowDeleatePopUp([true, product])} whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }} className= "cursor-pointer text-brand-secondary"><svg className="w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg></motion.button>
-                    </motion.div>
-                ))}
-                <motion.div whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }} className="flex flex-row gap-2 items-center p-3 bg-brand-primary rounded-xl px-6 w-full cursor-pointer" onClick={()=>changeProductInEdit(newEmptyProduct)}>
-                        <h2 className="text-lg font-semibold text-brand-secondary font-heading text-center w-full">Nytt Produkt +</h2>
-                </motion.div>
-                <span className="w-[90%] h-0.5 bg-brand-secondary mx-auto rounded-4xl"></span>
-                <motion.div whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }} className="flex flex-row gap-2 items-center p-3 bg-brand-secondary rounded-xl px-6 w-full cursor-pointer" onClick={()=>Save()}>
-                        <h2 className="text-lg font-semibold text-brand-light font-heading text-center w-full">Lagre</h2>
-                </motion.div>
-            </div>
-            <div className="w-full flex items-center flex-col p-4 gap-4 ">
-                <h2 className="text-4xl font-heading text-start font-semibold tracking-wide text-brand-secondary">Redigering</h2>
-                <div className="rounded-2xl p-4 h-full overflow-hidden">
+        <div className="flex min-h-full flex-col overflow-hidden lg:flex-row">
+            <aside className="flex max-h-64 w-full shrink-0 flex-col gap-3 border-b border-[#d7d6cc] bg-[#f8f7f2] p-4 lg:h-full lg:max-h-none lg:w-[34%] lg:min-w-80 lg:max-w-[420px] lg:border-b-0 lg:border-r">
+                <div className="flex items-end justify-between gap-3"><div><p className="mb-1 font-mono text-[10px] uppercase tracking-[0.15em] text-[#9a654e]">Butikk / Utvalg</p><h1 className="font-heading text-2xl font-medium text-[#344034]">Produkter</h1></div><span className="text-xs text-[#74786b]">{products.length} varer</span></div>
+                <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-1">
+                    {products.map((product, index)=>(
+                        <div key={product.id || index} className={`flex min-h-16 shrink-0 items-center gap-2 border bg-white p-2 transition-colors ${currentProductInEdit.id === product.id && product.id ? "border-[#4e5b49] bg-[#f2f4ef]" : "border-[#e1dfd7] hover:border-[#4e5b49]"}`}>
+                            <motion.button type="button" whileTap={{scale: 0.99}} transition={{duration: 0.16}} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left" onClick={()=>changeProductInEdit(product)}><img alt="" src={product.image_url ?? ""} className="h-12 w-12 shrink-0 object-cover"/><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-[#344034]">{product.name}</span><span className="mt-1 block text-xs tabular-nums text-[#686b61]">{product.price} kr</span></span></motion.button>
+                            <motion.button type="button" aria-label={`Slett ${product.name}`} onClick={()=>setShowDeleatePopUp([true, product])} whileHover={{y: -1}} whileTap={{scale: 0.97}} transition={{type: "spring", stiffness: 400, damping: 17}} className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#8b4d3f] hover:bg-[#fbf4f1]"><svg aria-hidden="true" className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg></motion.button>
+                        </div>
+                    ))}
+                    {products.length === 0 && <p className="border border-dashed border-[#d8d6cc] px-4 py-6 text-sm leading-6 text-[#74786b]">Ingen produkter ennå. Legg til det første produktet for å begynne.</p>}
+                </div>
+                <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-[#dedbd2] pt-3">
+                    <motion.button type="button" whileTap={{scale: 0.98}} className="min-h-11 border border-[#a9ad9f] px-3 text-xs font-semibold uppercase tracking-[0.07em] text-[#4e5b49] hover:bg-white" onClick={()=>changeProductInEdit(newEmptyProduct)}>Nytt produkt +</motion.button>
+                    <motion.button type="button" whileTap={{scale: 0.98}} className="min-h-11 bg-[#4e5b49] px-3 text-xs font-semibold uppercase tracking-[0.07em] text-white hover:bg-[#344034]" onClick={()=>Save()}>Lagre endringer</motion.button>
+                </div>
+            </aside>
+            <div className="flex w-full min-w-0 flex-col gap-4 p-4 sm:p-6">
+                <div><p className="mb-1 font-mono text-[10px] uppercase tracking-[0.15em] text-[#9a654e]">Produktdetaljer</p><h2 className="font-heading text-3xl font-medium text-[#344034]">Rediger produkt</h2><p className="mt-1 text-sm text-[#74786b]">Endringene speiles i produktvisningen under.</p></div>
+                <div className="min-w-0 overflow-hidden border border-[#e1dfd7] bg-white p-3 sm:p-5">
                     <ProductCard addProductImage={addProductImage} product={currentProductInEdit} setCurrentProductInEdit={setCurrentProductInEdit}/>
                 </div>
             </div>

@@ -85,28 +85,28 @@ export default function Main({images, setImages, showAlert}: {images: Image[], s
     }
 
     return(<>
-        <div className="overflow-y-scroll screen gap-2 scrollbar-none p-8 font-body">
-            <h2 className="text-4xl font-heading text-start font-semibold tracking-wide text-brand-secondary">Bilder</h2>
-            <div className="flex flex-row items-center">
-                <p>Sorter etter:</p>
-                <motion.select  whileHover={{scale: 1.05}} whileTap={{scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 17 }} className="bg-brand-secondary text-brand-light cursor-pointer rounded-lg p-1 ml-2">
+        <div className="min-w-0 p-4 font-body sm:p-6 lg:p-8">
+            <header className="border-b border-[#d8d6cc] pb-5"><p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a654e]">Butikk / Media</p><h2 className="font-heading text-3xl font-medium text-[#344034] sm:text-4xl">Bilder</h2></header>
+            <div className="mt-4 flex flex-row items-center gap-2 text-xs text-[#62665d]">
+                <p>Filtrer</p>
+                <motion.select whileTap={{scale: 0.99}} className="min-h-10 border border-[#c9c9be] bg-white px-3 text-xs text-[#344034]">
                     <option value={"all"}>Alle</option>
                     <option value={"carousel"}>Karusell</option>
                     <option value={"header"}>Header</option>
                 </motion.select>
             </div>
-            <div className="flex flex-row flex-wrap justify-center gap-2 mt-10 items-center overflow-y-scroll h-fit max-h-[80vh] scrollbar-none">
+            <div className="mt-6 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {images.map((image, index)=>(
                     <div key={index}><ImageComp image={image} DeleateImage={DeleateImage} ChanegImage={ChanegImage}/></div>
                 ))}
-                <div className="h-50 flex flex-row gap-4 p-2 border border-brand-secondary w-auto rounded-lg overflow-hidden items-center">
-                    <motion.div className="relative w-full h-full  inline-block text-brand-secondary px-2"  whileHover={{scale: 1.075}} transition={{type: "spring", stiffness: 200, damping: 20}}>
-                        <input type="file" accept="image/*" className="absolute inset-0 opacity-0 w-full h-full cursor-pointer z-10" onChange={(e)=>{ if(e.target.files?.[0]) {AddImage(e.target.files?.[0])}}}/>
-                        <div  className=" cursor-pointer h-full w-full flex justify-center items-center font-heading text-xl"><p>Trykk for å laste opp bilde</p></div>
+                <div className="flex min-h-52 items-stretch border border-dashed border-[#a9ad9f] bg-white p-2">
+                    <motion.div className="relative inline-flex min-h-48 w-full items-center justify-center px-3 text-center text-[#4e5b49]" whileHover={{scale: 1.01}} transition={{duration: 0.2}}>
+                        <input type="file" accept="image/*" aria-label="Last opp et bilde til karusellen" className="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0" onChange={(e)=>{ if(e.target.files?.[0]) {AddImage(e.target.files?.[0])}}}/>
+                        <div className="pointer-events-none flex flex-col items-center gap-2"><span aria-hidden="true" className="font-mono text-3xl">+</span><p className="text-xs font-semibold uppercase tracking-[0.1em]">Last opp bilde</p></div>
                     </motion.div>
                 </div>
             </div>
-            <p className="mx-auto w-120 text-center text-sm text-black/60 mt-2">PS: Du må ha minst 6 bilder i karusellen for at den skal fungere!</p>
+            <p className="mt-4 max-w-2xl text-xs leading-5 text-[#71746b]">Karusellen fungerer best når den har minst seks bilder.</p>
         </div>
     </>)
 }

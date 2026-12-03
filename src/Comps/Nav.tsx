@@ -1,33 +1,16 @@
-import { Link } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 import { motion } from "motion/react"
 import logo from "/logo.jpg"
 
-
-
 export default function Main({setCartIsOpen, cartIsOpen}: {setCartIsOpen: any, cartIsOpen: boolean}){
+    const pageLink = ({isActive}: {isActive: boolean}) => `text-xs font-semibold uppercase tracking-[0.13em] transition-colors ${isActive ? "text-[#344034] underline decoration-[#a6a894] underline-offset-[9px]" : "text-[#85877f] hover:text-[#344034]"}`
     return(
-        <nav className={`h-20 -mb-20 flex flex-row justify-between items-center px-4 md:px-16 w-[90%] bg-brand-primary fixed top-2.5 xl:w-[60%] mx-[5%] xl:mx-[20%] ${cartIsOpen ? "rounded-br-none": ""} rounded-2xl z-30 shadow-2xl`}>
-            <div>
-                <img src={logo} alt="" className="w-16 h-16 rounded-[50%] border-2 border-brand-light"/>
-            </div>
-            <div className="flex flex-row items-center justify-center gap-4 lg:gap-8">
-                <div className="flex flex-row gap-2 lg:gap-6 font-body">
-                    <motion.div whileHover={{y: -3, scale: 1.05}} whileTap={{y: 1.5, scale: 0.98}} transition={{type: "spring", stiffness: 400, damping: 16}}><Link to="/" className="w-auto px-2 text-brand-secondary md:w-30 bg-brand-light cursor-pointer p-0.5 w-28 text-center rounded-sm flex items-center justify-center">Hjem</Link></motion.div>
-                    <motion.div whileHover={{y: -3, scale: 1.05}} whileTap={{y: 1.5, scale: 0.98}} transition={{type: "spring", stiffness: 400, damping: 16}}><Link to="/Products" className="text-brand-secondary hidden md:w-30 md:flex bg-brand-light cursor-pointer p-0.5 w-28 text-center rounded-sm items-center justify-center">Produkter</Link></motion.div>
-                    <motion.div onClick={()=>setCartIsOpen(!cartIsOpen)} whileHover={{y: -3, scale: 1.05}} whileTap={{y: 1.5, scale: 0.98}} transition={{type: "spring", stiffness: 400, damping: 16}}><button className="w-auto px-2 md:w-30 text-brand-secondary bg-brand-light cursor-pointer p-0.5 text-center rounded-sm flex items-center justify-center">Handlekurv</button></motion.div>         
-                </div>
-                <motion.div whileHover={{y: -3, scale: 1.05}} whileTap={{y: 1.5, scale: 0.98}} transition={{type: "spring", stiffness: 400, damping: 16}} className="bg-brand-primary h-8 w-8 p-1 text-brand-light rounded-sm" >
-                    <Link to="https://www.instagram.com/hos.liisa/">
-                        <svg fill="currentColor" id="Camada_1" data-name="Camada 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 597.56 597.5">
-                            <path d="M457.5,110c-20,0-35,15-35,35s15,35,35,35,35-15,35-35c0-20-15-35-35-35Z"/>
-                            <path d="M300,155c-82.5,0-147.5,67.5-147.5,147.5s67.5,147.5,147.5,147.5,147.5-67.5,147.5-147.5-65-147.5-147.5-147.5ZM300,397.5c-52.5,0-95-42.5-95-95s42.5-95,95-95,95,42.5,95,95-42.5,95-95,95Z"/>
-                            <path d="M420,0h-237.5C80,0,0,80,0,180v237.5c0,100,80,180,180,180h237.5c100,0,180-80,180-180v-237.5C600,80,520,0,420,0ZM542.5,420c0,67.5-55,125-125,125h-237.5c-67.5,0-125-55-125-125v-237.5c0-67.5,55-125,125-125h237.5c67.5,0,125,55,125,125v237.5Z"/>
-                        </svg>
-                    </Link>       
-                </motion.div>
-            </div>
-            
-            
-        </nav>
+        <header className="border-b border-[#dcd9d0] bg-[#f8f7f2]">
+            <nav aria-label="Hovednavigasjon" className="mx-auto grid min-h-[76px] max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-2 sm:grid-cols-[1fr_auto_1fr] sm:px-8 lg:px-12">
+                <Link to="/" aria-label="Hos Lisa – hjem" className="flex items-center gap-3"><img src={logo} alt="" className="h-10 w-10 object-cover"/><span className="font-heading text-xl tracking-tight text-[#344034]">Hos Lisa</span></Link>
+                <div className="col-span-2 row-start-2 flex items-center justify-center gap-7 border-t border-[#e6e3da] pt-2.5 sm:col-span-1 sm:row-start-1 sm:border-0 sm:pt-0 sm:gap-8"><NavLink to="/" end onClick={()=>setCartIsOpen(false)} className={pageLink}>Hjem</NavLink><NavLink to="/Products" onClick={()=>setCartIsOpen(false)} className={pageLink}>Produkter</NavLink></div>
+                <div className="flex items-center justify-end gap-2 sm:gap-4"><a href="https://www.instagram.com/hos.liisa/" target="_blank" rel="noreferrer" aria-label="Hos Lisa på Instagram" className="inline-flex h-9 w-9 items-center justify-center text-[#4e5b49] transition-colors hover:text-[#344034]"><svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a><motion.button type="button" onClick={()=>setCartIsOpen(!cartIsOpen)} whileTap={{scale: 0.98}} className={`inline-flex min-h-10 items-center gap-2 border border-[#4e5b49] px-3 text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${cartIsOpen ? "bg-[#344034] text-white" : "bg-[#4e5b49] text-white hover:bg-[#344034]"}`}><svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Kurv</span></motion.button></div>
+            </nav>
+        </header>
     )
 }

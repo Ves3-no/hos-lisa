@@ -1,33 +1,26 @@
 import type { Page } from "../types";
 
 export default function Main({page, setPage}: {page: Page, setPage: any}){
-    if(!page){
-        return null
-    }
+    if(!page) return null
     return(
-    <div className="h-[90vh] overflow-y-scroll scrollbar-none pb-6 font-body">
-        <h2 className="text-5xl md:text-4xl font-heading text-start font-semibold text-brand-secondary w-120 mb-4">{page.Header}</h2>
-        <div className="flex flex-col gap-4 w-full">
-            <div className="w-full ">
-                <p className="font-semibold text-lg  text-brand-secondary">Seksjon 1</p>
-                <textarea onChange={(e)=> setPage((prevPage: Page) => ({...prevPage, Section_1: e.target.value}))} name="" id="" placeholder="Skriv noe her" className="w-full h-50 border rounded-2xl p-2 border-brand-secondary" value={page.Section_1 ?? ""}></textarea>
-            </div>
-            <div className="w-full ">
-                <p className="font-semibold text-lg  text-brand-secondary">Seksjon 2</p>
-                <textarea onChange={(e)=> setPage((prevPage: Page) => ({...prevPage, Section_2: e.target.value}))} name="" id="" placeholder="Skriv noe her eller la stå tom" className="w-full h-50 border rounded-2xl p-2 border-brand-secondary" value={page.Section_2 ?? ""}></textarea>
-            </div>
-            <div className="w-full ">
-                <p className="font-semibold text-lg  text-brand-secondary">Seksjon 3</p>
-                <textarea onChange={(e)=> setPage((prevPage: Page) => ({...prevPage, Section_3: e.target.value}))} name="" id="" placeholder="Skriv noe her eller la stå tom" className="w-full h-50 border rounded-2xl p-2 border-brand-secondary" value={page.Section_3 ?? ""}></textarea>
-            </div>
+        <div className="grid min-w-0 grid-cols-1 gap-6 font-body 2xl:grid-cols-[minmax(0,1fr)_minmax(440px,1fr)] 2xl:items-start">
+            <section className="min-w-0 space-y-5" aria-label="Rediger sideinnhold">
+                <div><p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9a654e]">Innhold</p><h3 className="font-heading text-2xl font-medium text-[#344034]">Tekst og lenke</h3><p className="mt-1 text-xs leading-5 text-[#74786b]">Endringene vises i forhåndsvisningen mens du skriver.</p></div>
+                <div><p className="text-sm font-semibold text-[#344034]">Seksjon 1</p><div id="page-section-1" role="textbox" aria-label="Seksjon 1" aria-multiline="true" contentEditable suppressContentEditableWarning onInput={(e)=> setPage((prevPage: Page) => ({...prevPage, Section_1: e.currentTarget.innerHTML}))} dangerouslySetInnerHTML={{__html: page.Section_1 ?? ""}} className="mt-2 min-h-48 w-full resize-y overflow-auto border border-[#d8d6cc] bg-white p-4 text-sm font-normal leading-6 text-[#34372f] outline-none [&_a]:underline [&_h2]:mb-1 [&_h2]:mt-4 [&_h2]:font-semibold [&_p]:mb-3 focus:border-[#4e5b49] focus-visible:ring-2 focus-visible:ring-[#4e5b49]/20"/></div>
+                <div><p className="text-sm font-semibold text-[#344034]">Seksjon 2 <span className="font-normal text-[#85877f]">· valgfri</span></p><div id="page-section-2" role="textbox" aria-label="Seksjon 2" aria-multiline="true" contentEditable suppressContentEditableWarning onInput={(e)=> setPage((prevPage: Page) => ({...prevPage, Section_2: e.currentTarget.innerHTML}))} dangerouslySetInnerHTML={{__html: page.Section_2 ?? ""}} className="mt-2 min-h-36 w-full resize-y overflow-auto border border-[#d8d6cc] bg-white p-4 text-sm font-normal leading-6 text-[#34372f] outline-none [&_a]:underline [&_h2]:mb-1 [&_h2]:mt-4 [&_h2]:font-semibold [&_p]:mb-3 focus:border-[#4e5b49] focus-visible:ring-2 focus-visible:ring-[#4e5b49]/20"/></div>
+                <div><p className="text-sm font-semibold text-[#344034]">Seksjon 3 <span className="font-normal text-[#85877f]">· valgfri</span></p><div id="page-section-3" role="textbox" aria-label="Seksjon 3" aria-multiline="true" contentEditable suppressContentEditableWarning onInput={(e)=> setPage((prevPage: Page) => ({...prevPage, Section_3: e.currentTarget.innerHTML}))} dangerouslySetInnerHTML={{__html: page.Section_3 ?? ""}} className="mt-2 min-h-36 w-full resize-y overflow-auto border border-[#d8d6cc] bg-white p-4 text-sm font-normal leading-6 text-[#34372f] outline-none [&_a]:underline [&_h2]:mb-1 [&_h2]:mt-4 [&_h2]:font-semibold [&_p]:mb-3 focus:border-[#4e5b49] focus-visible:ring-2 focus-visible:ring-[#4e5b49]/20"/></div>
+                <div className="grid gap-4 border-t border-[#e3e1d9] pt-5 sm:grid-cols-2">
+                    <label className="block text-sm font-semibold text-[#344034]" htmlFor="page-link-url">Lenke <span className="font-normal text-[#85877f]">· valgfri</span><input id="page-link-url" onChange={(e)=> setPage((prevPage: Page) => ({...prevPage, Link: e.target.value}))} type="text" placeholder="https:// eller /side" className="mt-2 min-h-11 w-full border border-[#d8d6cc] bg-white px-3 text-sm font-normal text-[#34372f] outline-none focus:border-[#4e5b49] focus-visible:ring-2 focus-visible:ring-[#4e5b49]/20" value={page.Link ?? ""}/></label>
+                    <label className="block text-sm font-semibold text-[#344034]" htmlFor="page-link-name">Tekst på lenken<input id="page-link-name" onChange={(e)=> setPage((prevPage: Page) => ({...prevPage, Link_Name: e.target.value}))} type="text" placeholder="Skriv hva knappen skal si" className="mt-2 min-h-11 w-full border border-[#d8d6cc] bg-white px-3 text-sm font-normal text-[#34372f] outline-none focus:border-[#4e5b49] focus-visible:ring-2 focus-visible:ring-[#4e5b49]/20" value={page.Link_Name ?? ""}/></label>
+                </div>
+            </section>
+            <section className="min-w-0 border border-[#d8d6cc] bg-[#eeece5] p-3 sm:p-4 2xl:sticky 2xl:top-4" aria-label="Forhåndsvisning av siden">
+                <div className="mb-3 flex items-center justify-between gap-3"><div><p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9a654e]">Slik ser siden ut</p><h3 className="mt-1 text-sm font-semibold text-[#344034]">Forhåndsvisning for PC</h3></div><span className="hidden border border-[#d8d6cc] bg-white px-2 py-1 font-mono text-[10px] text-[#74786b] sm:inline">DESKTOP</span></div>
+                <div className="mx-auto min-h-[520px] max-w-[760px] overflow-hidden border border-[#d8d6cc] bg-[#fbfaf7] shadow-sm">
+                    <div className="flex h-10 items-center justify-between border-b border-[#e5e2d9] bg-white px-3"><div className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#c5c3b9]"/><span className="h-2 w-2 rounded-full bg-[#c5c3b9]"/><span className="h-2 w-2 rounded-full bg-[#c5c3b9]"/></div><span className="text-[9px] text-[#85877f]">hoslisa.no / {page.Header}</span><span className="w-7"/></div>
+                    <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 px-5 py-12 sm:px-8 sm:py-16"><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#7a806f]">Hos Lisa</p><h2 className="max-w-full text-center font-heading text-3xl font-medium tracking-wide text-[#344034] sm:text-4xl">{page.Header}</h2>{page.Section_1 && <div className="w-full border border-[#e9e6df] bg-white p-5 text-sm leading-6 text-[#50534b] sm:p-7" dangerouslySetInnerHTML={{__html: page.Section_1}}/>}{page.Section_2 && <div className="w-full border border-[#e9e6df] bg-white p-5 text-sm leading-6 text-[#50534b] sm:p-7" dangerouslySetInnerHTML={{__html: page.Section_2}}/>}{page.Section_3 && <div className="w-full border border-[#e9e6df] bg-white p-5 text-sm leading-6 text-[#50534b] sm:p-7" dangerouslySetInnerHTML={{__html: page.Section_3}}/>}{page.Link && <div className="inline-flex min-h-11 items-center bg-[#4e5b49] px-5 text-sm text-white">{page.Link_Name ?? page.Link}</div>}{!page.Section_1 && !page.Section_2 && !page.Section_3 && <p className="w-full border border-dashed border-[#d8d6cc] p-8 text-center text-sm text-[#85877f]">Sideteksten vises her når du begynner å skrive.</p>}</div>
+                </div>
+            </section>
         </div>
-
-        <div>
-            <p className="font-semibold text-lg  text-brand-secondary">Lenke:</p>
-            <input onChange={(e)=> setPage((prevPage: Page) => ({...prevPage, Link: e.target.value}))} type="text" placeholder="Legg til en lenke om brukeren skal ha det" className="w-full" value={page.Link ?? ""}/>
-            <p className="font-semibold text-lg  text-brand-secondary">Navn på lenken:</p>
-            <input onChange={(e)=> setPage((prevPage: Page) => ({...prevPage, Link_Name: e.target.value}))} type="text" placeholder="Skriv inn det brukeren skal lese lenken som" className="w-full" value={page.Link_Name ?? ""}/>
-        </div>
-    </div>
     )
 }

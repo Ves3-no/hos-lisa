@@ -6,12 +6,13 @@ export default function Main({page}: {page: Page | undefined}){
     }
     return(
     <>
-        <div className="mt-40 h-full flex flex-col justify-center items-center gap-8 mb-26">
-            <h1 className="text-wrap text-4xl lg:text-5xl font-heading text-center font-semibold tracking-wide text-brand-secondary mb-2">{page.Header}</h1>
-            <div className="text-brand-dark bg-brand-primary w-[90%] md:w-[50%] rounded-2xl p-4" dangerouslySetInnerHTML={{ __html: page.Section_1 ?? <></> }} />
-            {page.Section_2 ? <div className="text-brand-dark bg-brand-primary w-[90%] md:w-[50%] rounded-2xl p-4" dangerouslySetInnerHTML={{ __html: page.Section_2 ?? <></> }} /> : <></>}
-            {page.Section_3 ? <div className="text-brand-dark bg-brand-primary w-[90%] md:w-[50%] rounded-2xl p-4" dangerouslySetInnerHTML={{ __html: page.Section_3 ?? <></> }} /> : <></>}
-            {page.Link ? <a className="btn-primary bg-brand-secondary w-auto text-brand-light" href={page.Link} download="Angreskjema_HosLisa.pdf">{page.Link_Name ?? page.Link}</a> : <></>}
+        <div className="mx-auto mb-20 flex min-h-[70vh] w-full max-w-4xl flex-col items-center gap-6 px-5 pb-10 pt-10 sm:pt-12 md:pt-16">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7a806f]">Hos Lisa</p>
+            <h1 className="text-wrap text-center font-heading text-4xl font-medium tracking-wide text-[#344034] lg:text-5xl">{page.Header}</h1>
+            <div className="w-full rounded-2xl border border-[#e9e6df] bg-white p-6 leading-7 text-[#50534b] shadow-sm md:p-9" dangerouslySetInnerHTML={{ __html: page.Section_1 ?? <></> }} />
+            {page.Section_2 ? <div className="w-full rounded-2xl border border-[#e9e6df] bg-white p-6 leading-7 text-[#50534b] shadow-sm md:p-9" dangerouslySetInnerHTML={{ __html: page.Section_2 ?? <></> }} /> : <></>}
+            {page.Section_3 ? <div className="w-full rounded-2xl border border-[#e9e6df] bg-white p-6 leading-7 text-[#50534b] shadow-sm md:p-9" dangerouslySetInnerHTML={{ __html: page.Section_3 ?? <></> }} /> : <></>}
+            {page.Link ? <a className="inline-flex min-h-12 items-center rounded-full bg-[#4e5b49] px-6 text-sm text-white transition-colors hover:bg-[#394637]" href={page.Link} download="Angreskjema_HosLisa.pdf">{page.Link_Name ?? page.Link}</a> : <></>}
         </div>
     </>
     )
